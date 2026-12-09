@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC Alert</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="contenedor">
+    <header class="encabezado">
+        <div>
+            <h1>PC Alert</h1>
+            <p>Semáforo preventivo de rendimiento computacional</p>
+        </div>
+        <strong id="progreso">Pregunta 1 de 4</strong>
+    </header>
+
+    <div id="contenidoActividad">
+        <section class="seccion">
+            <div class="fila-titulo">
+                <h2>Ejercicio de rendimiento</h2>
+                <button id="botonReiniciar" class="boton-secundario" type="button">Reiniciar</button>
+            </div>
+
+            <h3>Problemática</h3>
+            <p>Un grupo de estudiantes realizó pruebas en un computador mientras aumentaba progresivamente la cantidad de aplicaciones abiertas.</p>
+            <p>En cada prueba se registró el uso de memoria RAM, el uso de CPU y el tiempo de respuesta durante una tarea de programación.</p>
+            <p>Analiza los datos y responde las preguntas para determinar cómo la carga del equipo afecta su rendimiento.</p>
+        </section>
+
+        <section class="seccion">
+            <h3>Datos obtenidos</h3>
+            <div class="contenedor-tabla">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Aplicaciones abiertas</th>
+                            <th>RAM utilizada</th>
+                            <th>CPU utilizada</th>
+                            <th>Tiempo de respuesta</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>30 %</td><td>25 %</td><td>2,5 s</td></tr>
+                        <tr><td>2</td><td>38 %</td><td>33 %</td><td>4 s</td></tr>
+                        <tr><td>3</td><td>48 %</td><td>42 %</td><td>5,5 s</td></tr>
+                        <tr><td>4</td><td>58 %</td><td>52 %</td><td>7 s</td></tr>
+                        <tr><td>6</td><td>78 %</td><td>74 %</td><td>10 s</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="seccion">
+            <h3>Función matemática</h3>
+            <p class="formula">T(x) = 1,5x + 1</p>
+            <p><strong>x:</strong> cantidad de aplicaciones abiertas.</p>
+            <p><strong>T(x):</strong> tiempo estimado de respuesta en segundos.</p>
+        </section>
+
+        <section class="seccion">
+            <h3>Rangos de PC Alert</h3>
+            <div class="rangos">
+                <div class="rango"><span class="luz verde"></span><div><strong>Verde</strong><p>Menos de 5 segundos</p></div></div>
+                <div class="rango"><span class="luz naranja"></span><div><strong>Naranja</strong><p>Desde 5 hasta menos de 8 segundos</p></div></div>
+                <div class="rango"><span class="luz roja"></span><div><strong>Roja</strong><p>8 segundos o más</p></div></div>
+            </div>
+        </section>
+
+        <section class="seccion zona-pregunta">
+            <h3 id="tituloPregunta">Pregunta 1</h3>
+            <p id="textoPregunta" class="pregunta"></p>
+
+            <label for="resultado">Escribe tu respuesta:</label>
+            <div class="entrada">
+                <input id="resultado" type="text" inputmode="decimal" autocomplete="off" placeholder="0">
+                <span id="unidad">segundos</span>
+            </div>
+
+            <div id="seleccionColor" class="seleccion-color oculto">
+                <p><strong>Selecciona la luz correspondiente:</strong></p>
+                <div class="botones-colores">
+                    <button class="boton-color" type="button" data-color="verde"><span class="mini-luz verde"></span>Verde</button>
+                    <button class="boton-color" type="button" data-color="naranja"><span class="mini-luz naranja"></span>Naranja</button>
+                    <button class="boton-color" type="button" data-color="roja"><span class="mini-luz roja"></span>Roja</button>
+                </div>
+            </div>
+
+            <div class="acciones">
+                <button id="botonComprobar" class="boton-principal" type="button">Comprobar respuesta</button>
+                <button id="botonSiguiente" class="boton-siguiente oculto" type="button">Siguiente pregunta</button>
+            </div>
+            <div id="mensaje" class="mensaje" aria-live="polite"></div>
+        </section>
+    </div>
+
+    <section id="pantallaFinal" class="pantalla-final oculto">
+        <div class="icono-final">✓</div>
+        <h2>Preguntas finalizadas</h2>
+        <p>Completaste correctamente las cuatro preguntas de PC Alert.</p>
+
+        <div class="resumen-final">
+            <h3>Resumen de respuestas</h3>
+            <ul>
+                <li><strong>Pregunta 1:</strong> 1,5 segundos</li>
+                <li><strong>Pregunta 2:</strong> 20 puntos porcentuales</li>
+                <li><strong>Pregunta 3:</strong> 32 puntos porcentuales</li>
+                <li><strong>Pregunta 4:</strong> 10 segundos, luz roja</li>
+            </ul>
+        </div>
+
+        <p class="cierre">Analizaste los datos, realizaste los cálculos y determinaste correctamente el estado final del computador.</p>
+        <button id="botonRepetir" class="boton-principal" type="button">Volver a realizar la actividad</button>
+    </section>
+</main>
+
+<script>
+const preguntas = [
+    {
+        titulo: "Pregunta 1",
+        texto: "Según la tabla, ¿cuántos segundos aumenta el tiempo de respuesta entre 1 y 2 aplicaciones abiertas?",
+        respuesta: 1.5,
+        unidad: "segundos",
+        pideColor: false,
+        mensaje: "¡Respuesta correcta! El tiempo aumenta de 2,5 a 4 segundos. La diferencia es de 1,5 segundos."
+    },
+    {
+        titulo: "Pregunta 2",
+        texto: "Según la tabla, ¿cuántos puntos porcentuales aumenta el uso de RAM entre 2 y 4 aplicaciones abiertas?",
+        respuesta: 20,
+        unidad: "puntos porcentuales",
+        pideColor: false,
+        mensaje: "¡Respuesta correcta! La RAM aumenta de 38 % a 58 %. La diferencia es de 20 puntos porcentuales."
+    },
+    {
+        titulo: "Pregunta 3",
+        texto: "Según la tabla, ¿cuántos puntos porcentuales aumenta el uso de CPU entre 3 y 6 aplicaciones abiertas?",
+        respuesta: 32,
+        unidad: "puntos porcentuales",
+        pideColor: false,
+        mensaje: "¡Respuesta correcta! La CPU aumenta de 42 % a 74 %. La diferencia es de 32 puntos porcentuales."
+    },
+    {
+        titulo: "Pregunta 4",
+        texto: "Si el computador tiene 6 aplicaciones abiertas, utiliza la función T(x) = 1,5x + 1. ¿Cuánto demora y a qué luz corresponde?",
+        respuesta: 10,
+        unidad: "segundos",
+        pideColor: true,
+        color: "roja",
+        mensaje: "¡El resultado obtenido es correcto! Exactamente son 10 segundos, correspondientes a la luz roja."
+    }
+];
+
+let preguntaActual = 0;
+let colorSeleccionado = "";
+
+const $ = id => document.getElementById(id);
+const botonesColor = [...document.querySelectorAll(".boton-color")];
+
+function cargarPregunta() {
+    const pregunta = preguntas[preguntaActual];
+
+    $("progreso").textContent = `Pregunta ${preguntaActual + 1} de ${preguntas.length}`;
+    $("tituloPregunta").textContent = pregunta.titulo;
+    $("textoPregunta").textContent = pregunta.texto;
+    $("unidad").textContent = pregunta.unidad;
+    $("resultado").value = "";
+    $("resultado").disabled = false;
+
+    colorSeleccionado = "";
+    botonesColor.forEach(boton => {
+        boton.classList.remove("seleccionado");
+        boton.disabled = false;
+    });
+
+    $("seleccionColor").classList.toggle("oculto", !pregunta.pideColor);
+    $("mensaje").textContent = "";
+    $("mensaje").className = "mensaje";
+    $("botonComprobar").classList.remove("oculto");
+    $("botonSiguiente").classList.add("oculto");
+    $("botonSiguiente").textContent = preguntaActual === preguntas.length - 1
+        ? "Finalizar actividad"
+        : "Siguiente pregunta";
+
+    $("resultado").focus();
+}
+
+botonesColor.forEach(boton => {
+    boton.addEventListener("click", () => {
+        botonesColor.forEach(otro => otro.classList.remove("seleccionado"));
+        boton.classList.add("seleccionado");
+        colorSeleccionado = boton.dataset.color;
+    });
+});
+
+$("botonComprobar").addEventListener("click", () => {
+    const pregunta = preguntas[preguntaActual];
+    const texto = $("resultado").value.trim().replace(",", ".");
+
+    if (texto === "") {
+        mostrarError("Escribe primero una respuesta.");
+        return;
+    }
+
+    const valor = Number(texto);
+    if (!Number.isFinite(valor)) {
+        mostrarError("Escribe un número válido. Puedes usar coma o punto para los decimales.");
+        return;
+    }
+
+    if (pregunta.pideColor && colorSeleccionado === "") {
+        mostrarError("Selecciona también una luz.");
+        return;
+    }
+
+    const numeroCorrecto = Math.abs(valor - pregunta.respuesta) <= 0.01;
+    const colorCorrecto = !pregunta.pideColor || colorSeleccionado === pregunta.color;
+
+    if (numeroCorrecto && colorCorrecto) {
+        mostrarCorrecto(pregunta.mensaje);
+        $("resultado").disabled = true;
+        botonesColor.forEach(boton => boton.disabled = true);
+        $("botonComprobar").classList.add("oculto");
+        $("botonSiguiente").classList.remove("oculto");
+        return;
+    }
+
+    if (numeroCorrecto && !colorCorrecto) {
+        mostrarError("El resultado numérico es correcto, pero la luz seleccionada no corresponde.");
+        return;
+    }
+
+    if (!numeroCorrecto && colorCorrecto && pregunta.pideColor) {
+        mostrarError("La luz seleccionada es correcta, pero el resultado numérico no coincide.");
+        return;
+    }
+
+    mostrarError("Respuesta incorrecta. Revisa el cálculo e inténtalo nuevamente.");
+});
+
+$("botonSiguiente").addEventListener("click", () => {
+    if (preguntaActual < preguntas.length - 1) {
+        preguntaActual++;
+        cargarPregunta();
+    } else {
+        mostrarFinal();
+    }
+});
+
+function mostrarFinal() {
+    $("contenidoActividad").classList.add("oculto");
+    $("pantallaFinal").classList.remove("oculto");
+    $("progreso").textContent = "Actividad completada";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function reiniciarActividad() {
+    preguntaActual = 0;
+    $("contenidoActividad").classList.remove("oculto");
+    $("pantallaFinal").classList.add("oculto");
+    cargarPregunta();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+$("botonReiniciar").addEventListener("click", reiniciarActividad);
+$("botonRepetir").addEventListener("click", reiniciarActividad);
+
+function mostrarCorrecto(texto) {
+    $("mensaje").textContent = texto;
+    $("mensaje").className = "mensaje correcto";
+}
+
+function mostrarError(texto) {
+    $("mensaje").textContent = texto;
+    $("mensaje").className = "mensaje error";
+}
+
+cargarPregunta();
+</script>
+</body>
+</html>
